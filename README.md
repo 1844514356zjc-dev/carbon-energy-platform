@@ -58,7 +58,7 @@ carbon-platform/
 ├── requirements.txt
 ├── README.md
 ├── DEPLOY.md              # 部署上线步骤
-├── RESUME_BULLETS.md      # 可直接参考的简历表述
+├── LICENSE                # MIT 开源协议
 ├── .streamlit/config.toml # 主题配置
 └── tests/test_engine.py   # 单元测试
 ```
