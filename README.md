@@ -1,27 +1,30 @@
-# 企业碳排放与能效管理计算平台
+# Carbon Energy Platform
 
-一个面向能源动力/热能专业项目展示的 Streamlit Web 应用。输入企业能源消耗数据后，自动完成碳排放核算、综合能耗折算、强度对标、余热回收潜力估算与碳价敏感性分析。
+[English](README.md) · [Chinese](README.zh-CN.md)
 
-## 功能
+A Streamlit application for enterprise carbon-emissions accounting and energy-efficiency analysis, designed for energy and thermal-engineering demonstrations. Enter energy-consumption data to calculate emissions, convert energy use to standard-coal equivalents, benchmark intensity, estimate waste-heat recovery potential, and explore carbon-price sensitivity.
 
-- 碳排放自动核算：内置国内常用排放因子，拆分直接排放（Scope 1）与间接排放（Scope 2）。
-- 能效与热力学指标：折算吨标准煤（tce），计算万元产值综合能耗、单位产品碳排放强度。
-- 数据可视化：KPI 看板、能源碳排放占比饼图、Scope 1/2 柱状图。
-- 智能减排建议：按排放结构自动给出分布式光伏、烟气余热回收、锅炉能效诊断等建议。
-- 工业余热回收与热力学诊断：基于 Q = ṁ · cp · ΔT 估算可回收热量、年节约标准煤与减排量，估算综合换热系数并推荐换热器类型。
-- 锅炉反平衡热效率计算器：按 η = 100 − q2 − q3 − q4 − q5 估算实时效率，并给出排烟降温节能空间。
-- 碳价敏感性分析：生成不同碳价下的履约成本曲线。
-- What-If 减排决策沙盘：绿电替代、余热回收利用率、未来碳价三个滑块实时联动排放总量、履约成本与 2026–2030 降碳趋势；内置本地规则引擎，可生成结构化优化策略与自然语言诊断报告。
-- 虚拟电厂（VPP）削峰填谷：按分时电价与储能/蓄热配置测算峰谷差价收益、投资回收期、间接减排，并绘制典型日 24 小时充放电与电价双轴曲线。
-- 产品生命周期碳足迹（LCA）沙盘：按原材料、生产加工、运输三段核算单件产品碳足迹，识别碳排放热点并给出欧盟 CBAM 碳关税预警。
-- 企业碳资产与 ESG 决策中心：MACC 边际减排成本曲线、碳配额盈亏与履约财务风险、ESG 环境披露摘要生成、Scope 3 供应链穿透分析。
-- 场景预设：一键加载燃气热电厂、电子制造工厂、大型商场等高仿真演示数据。
-- 报告导出：一键导出 CSV 核算数据、Markdown 诊断报告与文本摘要报告。
+## Features
 
-## 快速开始
+- **Carbon accounting:** built-in emission factors commonly used in China, with direct (Scope 1) and indirect (Scope 2) emissions reported separately.
+- **Energy-efficiency indicators:** tonnes of standard-coal equivalent (tce), energy use per CNY 10,000 of output value, and carbon intensity per unit of product.
+- **Visualization:** KPI dashboard, emissions breakdown by energy source, and Scope 1/2 bar charts.
+- **Reduction recommendations:** rule-based suggestions for distributed solar PV, flue-gas waste-heat recovery, and boiler-efficiency assessment.
+- **Industrial waste-heat assessment:** estimate recoverable heat using Q = ṁ · cp · ΔT, annual standard-coal savings, and avoided emissions; estimate overall heat-transfer coefficients and suggest heat-exchanger types.
+- **Boiler efficiency by the heat-loss method:** estimate efficiency using η = 100 − q2 − q3 − q4 − q5 and assess savings from lower exhaust temperatures.
+- **Carbon-price sensitivity:** compliance-cost curves across carbon-price scenarios.
+- **What-if reduction scenarios:** sliders for green-electricity substitution, waste-heat utilization, and future carbon prices update emissions, compliance costs, and illustrative 2026–2030 reduction trajectories. A local rule engine produces structured strategies and diagnostic reports.
+- **Virtual power plant (VPP) peak shaving:** estimate time-of-use arbitrage revenue, payback, and indirect emissions reductions for electricity/thermal storage, with typical-day 24-hour charge/discharge and tariff plots.
+- **Product life-cycle carbon-footprint sandbox:** account for raw materials, production, and transport; identify emission hotspots and provide illustrative EU CBAM carbon-cost warnings.
+- **Carbon assets and ESG decision support:** marginal abatement cost curves (MACC), allowance balances and financial exposure, environmental-disclosure summaries, and Scope 3 supply-chain analysis.
+- **Scenario presets:** load illustrative datasets for a gas-fired combined heat and power plant, an electronics factory, or a large shopping mall.
+- **Report exports:** download accounting data as CSV, diagnostic reports as Markdown, and plain-text summaries.
+
+## Quick start
+
+From the repository directory:
 
 ```bash
-cd carbon-platform
 python -m venv .venv
 ```
 
@@ -41,28 +44,32 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-浏览器打开 Streamlit 提示的本地地址即可使用，可点击侧边栏“载入示例数据”查看完整演示。
+Open the local URL printed by Streamlit. Use the sample-data button in the sidebar to explore the demonstration. The application interface currently uses Chinese labels.
 
-## 运行测试
+## Run tests
 
 ```bash
 python -m unittest discover -s tests -t . -v
 ```
 
-## 项目结构
+## Project structure
 
 ```text
-carbon-platform/
-├── app.py                 # Streamlit 主程序
-├── engine.py              # 可独立测试的核算引擎
+carbon-energy-platform/
+├── app.py                 # Streamlit application
+├── engine.py              # Independently testable calculation engine
 ├── requirements.txt
 ├── README.md
-├── DEPLOY.md              # 部署上线步骤
-├── LICENSE                # MIT 开源协议
-├── .streamlit/config.toml # 主题配置
-└── tests/test_engine.py   # 单元测试
+├── DEPLOY.md              # Deployment instructions
+├── LICENSE                # MIT License
+├── .streamlit/config.toml # Theme configuration
+└── tests/test_engine.py   # Unit tests
 ```
 
-## 免责声明
+## Scope and limitations
 
-内置排放因子与折标系数基于国内常用值整理，仅用于教学演示与项目展示。正式碳盘查、核查或碳交易，请按最新国家标准、地方指南或企业实测数据核验后使用。
+The built-in emission factors and standard-coal conversion coefficients are compiled from commonly used values in China. This application is intended for teaching and project demonstrations. For formal inventories, verification, compliance, or carbon trading, check the applicable standards, local guidance, and measured enterprise data before using the results.
+
+## License
+
+[MIT License](LICENSE).
